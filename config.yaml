@@ -1,0 +1,96 @@
+channels:
+- channel_id: ''
+  name: 犀牛财经 RhinoFinance
+  url: https://www.youtube.com/@RhinoFinance
+- channel_id: ''
+  name: Bella酱的财经日记
+  url: https://www.youtube.com/@bellafinance
+- channel_id: ''
+  name: NaNa说美股
+  url: https://www.youtube.com/@NaNaShuoMeiGu
+- channel_id: ''
+  name: 老君说股
+  url: https://www.youtube.com/@yttalkjun
+- channel_id: ''
+  name: 猫哥交易日记
+  url: https://www.youtube.com/@catstocktrading
+network:
+  max_retries: 3
+  proxy: ''
+  timeout: 30
+output:
+  dir: ./output
+  keep_audio: false
+  keep_days: 30
+  summary_format: markdown
+pipeline:
+  max_concurrent_channels: 3
+  max_concurrent_downloads: 2
+schedule:
+  cron: 0 18 * * *
+  timezone: Asia/Shanghai
+summarization:
+  backends:
+  - base_url: http://localhost:11434
+    enabled: true
+    max_tokens: 8192
+    model: qwen3.5:9b
+    temperature: 0.3
+    type: ollama
+  - api_key: ${ANTHROPIC_API_KEY}
+    enabled: false
+    max_tokens: 8192
+    model: claude-sonnet-4-20250514
+    temperature: 0.3
+    type: claude
+  - api_key: ${OPENAI_API_KEY}
+    base_url: ''
+    enabled: false
+    max_tokens: 8192
+    model: gpt-4o
+    temperature: 0.3
+    type: openai
+transcription:
+  beam_size: 5
+  compute_type: int8
+  device: cpu
+  language: null
+  model: base
+tts:
+  cosyvoice_model: CosyVoice-300M-SFT
+  cosyvoice_speaker: 中文女
+  gpt_sovits_media_type: wav
+  gpt_sovits_ref_audio: ''
+  gpt_sovits_ref_lang: zh
+  gpt_sovits_ref_text: ''
+  gpt_sovits_text_lang: auto
+  gpt_sovits_url: http://localhost:9880
+  provider: edge-tts
+  rate: +10%
+  voice: zh-CN-YunxiNeural
+upload:
+  category_id: '22'
+  client_secrets_path: client_secrets.json
+  credentials_path: credentials.pickle
+  enabled: false
+  playlist_id: ''
+  privacy_status: private
+  tags:
+  - 财经
+  - 股市
+  - 投资
+  - AI总结
+  - 每日财经
+video:
+  accent_color: '#e94560'
+  bg_color: '#1a1a2e'
+  bgm_path: ''
+  bgm_volume: 0.1
+  font_path: /usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc
+  font_size: 42
+  fps: 30
+  resolution:
+  - 1920
+  - 1080
+  text_color: '#ffffff'
+  title_font_size: 56
